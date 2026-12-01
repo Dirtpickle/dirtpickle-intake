@@ -17,3 +17,15 @@ test("tags parse, bulk add/remove, and appear in the public feed only when set",
   expect(r.feed).toEqual([{ code: "A1", tags: ["floral", "snake"] }, { code: "B1", tags: undefined }]);
   expect(r.info).toContain("50% deposit");
 });
+
+test("a blank prefix numbers designs 1, 2, 3 and stays blank in settings", async ({ page }) => {
+  await setup(page);
+  const r = await page.evaluate(async () => {
+    await DB.put({ type: "flash", id: "a", code: "X", kind: "repeatable", status: "available", order: 1 });
+    await DB.put({ type: "flash", id: "b", code: "Y", kind: "repeatable", status: "available", order: 2 });
+    await FlashSettings.save({ prefix: "" });
+    await FlashOrder.assignCodes(FlashSettings.get().prefix);
+    return { prefix: FlashSettings.get().prefix, codes: FlashOrder.sorted(Flash.list()).map(f => f.code) };
+  });
+  expect(r).toEqual({ prefix: "", codes: ["1", "2"] });
+});

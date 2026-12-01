@@ -26,7 +26,7 @@ const FlashOrder = (() => {
   // Codes become PREFIX1, PREFIX2... following the current order. Two passes avoid clashes while renaming.
   async function assignCodes(prefix) {
     const p = cleanPrefix(prefix);
-    if (!p) throw new Error("Type a prefix first, like BLK.");
+
     const all = sorted(Flash.list());
     for (let i = 0; i < all.length; i++) await DB.put({ ...DB.get(all[i].id), code: `TMP${i + 1}`, order: i + 1 });
     for (let i = 0; i < all.length; i++) await DB.put({ ...DB.get(all[i].id), code: `${p}${i + 1}` });

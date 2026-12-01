@@ -17,7 +17,7 @@ const FlashSettings = (() => {
     const saved = (DB.get("settings") || {}).flash || {};
     const kind = Flash.KINDS.includes(saved.defaultKind) ? saved.defaultKind : DEFAULTS.defaultKind;
     const quantity = Number.isInteger(Number(saved.defaultQuantity)) && Number(saved.defaultQuantity) >= 1 ? Number(saved.defaultQuantity) : DEFAULTS.defaultQuantity;
-    return { ...DEFAULTS, ...saved, defaultKind: kind, defaultQuantity: quantity, prefix: FlashOrder.cleanPrefix(saved.prefix || DEFAULTS.prefix), info: saved.info === OLD_INFO || saved.info === OLD_SHORT ? DEFAULTS.info : String(saved.info ?? DEFAULTS.info).slice(0, 600), depositPercent: percent(saved.depositPercent) };
+    return { ...DEFAULTS, ...saved, defaultKind: kind, defaultQuantity: quantity, prefix: FlashOrder.cleanPrefix(saved.prefix ?? DEFAULTS.prefix), info: saved.info === OLD_INFO || saved.info === OLD_SHORT ? DEFAULTS.info : String(saved.info ?? DEFAULTS.info).slice(0, 600), depositPercent: percent(saved.depositPercent) };
   }
   async function save(values) {
     const current = DB.get("settings") || { type: "settings", id: "settings" };
