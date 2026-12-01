@@ -41,7 +41,7 @@ const FlashSelectUI = (() => {
     const group = e.target.closest("[data-select-group]");
     if (group) { const ids = [...group.closest(".fgroup").nextElementSibling.querySelectorAll(".fitem[data-id]")].map(c => c.dataset.id); const all = ids.every(id => selected.has(id)); ids.forEach(id => all ? selected.delete(id) : selected.add(id)); refresh(); return true; }
     const card = e.target.closest(".fitem[data-id]");
-    if (card && !e.target.closest("button")) { const id = card.dataset.id; selected.has(id) ? selected.delete(id) : selected.add(id); refresh(); return true; }
+    if (card && !e.target.closest("button")) { const id = card.dataset.id, only = selected.size === 1 && selected.has(id); selected.clear(); if (!only) selected.add(id); refresh(); return true; } /* a plain tap selects just this design; the tick box adds to the selection */
     if (e.target.closest("[data-select-all]")) { document.querySelectorAll(".fitem[data-id]").forEach(card => selected.add(card.dataset.id)); refresh(); return true; }
     if (e.target.closest("[data-select-none]")) { selected.clear(); refresh(); return true; }
     const action = e.target.closest("[data-bulk-action]");
