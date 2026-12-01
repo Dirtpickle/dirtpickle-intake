@@ -59,7 +59,12 @@ const FlashSelectUI = (() => {
         card.insertAdjacentHTML("afterbegin", tick({ id: card.dataset.id, code: card.querySelector(".flash-code")?.textContent || "" }));
         card.querySelector(".actions")?.insertAdjacentHTML("afterbegin", `<button class="small" data-go="flashEdit" data-id="${esc(card.dataset.id)}">Edit</button>`);
       });
-      if (selected.size && !root.querySelector(".flash-bulk-bar")) root.insertAdjacentHTML("beforeend", bottom());
+      if (selected.size === 1 && Flash.get([...selected][0])) {
+        const f = Flash.get([...selected][0]);
+        root.insertAdjacentHTML("beforeend", bottom());
+        root.querySelector(".flash-bulk-bar").insertAdjacentHTML("afterbegin", FlashPanel.html(f));
+        FlashPanel.bind(root, f, () => { const y = window.scrollY; go("flash"); window.scrollTo(0, y); });
+      } else if (selected.size && !root.querySelector(".flash-bulk-bar")) root.insertAdjacentHTML("beforeend", bottom());
       root.querySelectorAll("[data-flash-select]").forEach(input => input.checked = selected.has(input.dataset.flashSelect));
       root.querySelectorAll("[data-bulk-action]").forEach(button => button.disabled = selected.size === 0);
     }

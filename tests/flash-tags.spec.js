@@ -29,3 +29,19 @@ test("a blank prefix numbers designs 1, 2, 3 and stays blank in settings", async
   });
   expect(r).toEqual({ prefix: "", codes: ["1", "2"] });
 });
+
+test("properties panel edits the selected design in place", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => { await DB.put({ type: "flash", id: "p1", code: "P1", name: "", kind: "repeatable", status: "available", price: "50", sheet: "S", order: 1 }); go("flash"); });
+  await page.locator('[data-flash-select="p1"]').click();
+  await page.locator("#fp_name").fill("Rose");
+  await page.locator("#fp_price").fill("75");
+  await page.locator("#fp_tags").fill("Floral, rose");
+  await page.locator("#fp_tags").blur();
+  await expect(page.locator("#fp_name")).toHaveValue("Rose");
+  const f = await page.evaluate(() => DB.get("p1"));
+  expect(f).toMatchObject({ name: "Rose", price: "75", tags: ["floral", "rose"] });
+  await page.locator("#fp_code").fill("");
+  await page.locator("#fp_code").blur();
+  await expect(page.locator("#fpErr")).toContainText("Code is required");
+});
