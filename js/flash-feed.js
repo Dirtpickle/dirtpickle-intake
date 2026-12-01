@@ -19,6 +19,7 @@ const FlashFeed = (() => {
       const price = f.price === "" || f.price === undefined || !Number.isFinite(Number(f.price)) ? "" : Number(f.price);
       const item = { code, name: f.name || "", image: digest ? `img/${code}-${digest.slice(0, 8)}.jpg` : "",
         price, kind: f.kind, sheet: f.sheet || "Unsorted", status: status(f) };
+      if (f.tags && f.tags.length) item.tags = f.tags;
       if (f.kind === "limited") { item.quantity = f.quantity; item.remaining = Math.max(0, f.quantity - f.sold); }
       output.push(item);
     }
