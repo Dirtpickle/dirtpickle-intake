@@ -16,27 +16,27 @@ test("flash kind labels and limited lifecycle keep stored kinds", async ({ page 
   expect(result.back).toMatchObject({ sold: 1, status: "available" });
 });
 
-test("limited feed has info, remaining, and strict item keys", async ({ page }) => {
+test("limited feed has remaining, and strict item keys", async ({ page }) => {
   await setup(page);
   const result = await page.evaluate(async () => FlashFeed.build([
     { type: "flash", code: "L2", name: "Limited", kind: "limited", quantity: 5, sold: 2, status: "available", price: "100", sheet: "A" }
-  ], { info: "Claim in person", event: "Friday", now: "2026-11-27T10:00:00.000Z" }));
-  expect(result).toMatchObject({ event: "Friday", info: "Claim in person" });
+  ], { event: "Friday", now: "2026-11-27T10:00:00.000Z" }));
+  expect(result).toMatchObject({ event: "Friday" });
   expect(result.items[0]).toMatchObject({ kind: "limited", quantity: 5, remaining: 3, status: "available" });
   expect(Object.keys(result.items[0]).sort()).toEqual(["code", "image", "kind", "name", "price", "quantity", "remaining", "sheet", "status"]);
-  expect(Object.keys(result).sort()).toEqual(["event", "info", "items", "updatedAt", "version"]);
+  expect(Object.keys(result).sort()).toEqual(["event", "items", "updatedAt", "version"]);
 });
 
 test("flash settings merge defaults and import uses saved defaults", async ({ page }) => {
   await setup(page);
   const result = await page.evaluate(async () => {
     const defaults = FlashSettings.get();
-    await FlashSettings.save({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: " blk ", info: "Shop info" });
+    await FlashSettings.save({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: " blk " });
     const saved = FlashSettings.get();
     return { defaults, saved, stored: DB.get("settings").flash };
   });
   expect(result.defaults).toMatchObject({ defaultKind: "repeatable", defaultPrice: "100", defaultQuantity: 5, prefix: "BLK" });
-  expect(result.saved).toMatchObject({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: "BLK", info: "Shop info" });
+  expect(result.saved).toMatchObject({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: "BLK" });
   expect(result.stored).toMatchObject({ defaultKind: "limited", defaultQuantity: 4 });
 });
 

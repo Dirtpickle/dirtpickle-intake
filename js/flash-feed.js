@@ -10,7 +10,7 @@ const FlashFeed = (() => {
     return bytesToHex(await crypto.subtle.digest("SHA-256", Uint8Array.from(raw, c => c.charCodeAt(0))));
   }
 
-  async function build(items, { event = "", info = "", now = new Date() } = {}) {
+  async function build(items, { event = "", now = new Date() } = {}) {
     const output = [];
     for (const f of FlashOrder.sorted(items || [])) {
       if (f.status === "hidden") continue;
@@ -23,7 +23,7 @@ const FlashFeed = (() => {
       if (f.kind === "limited") { item.quantity = f.quantity; item.remaining = Math.max(0, f.quantity - f.sold); }
       output.push(item);
     }
-    return { version: 1, updatedAt: new Date(now).toISOString(), event: event || "", info: String(info || ""), items: output };
+    return { version: 1, updatedAt: new Date(now).toISOString(), event: event || "", items: output };
   }
 
   async function images(items) {

@@ -10,12 +10,11 @@ test("tags parse, bulk add/remove, and appear in the public feed only when set",
     await FlashBulk.apply("addtags", ["a"], "snake");
     await FlashBulk.apply("removetags", ["a"], "skull");
     const feed = await FlashFeed.build([DB.get("a"), DB.get("b")], {});
-    return { tags: DB.get("a").tags, parsed: FlashTags.parse("x, X ,, y"), feed: feed.items.map(i => ({ code: i.code, tags: i.tags })), info: FlashSettings.publicInfo() };
+    return { tags: DB.get("a").tags, parsed: FlashTags.parse("x, X ,, y"), feed: feed.items.map(i => ({ code: i.code, tags: i.tags })) };
   });
   expect(r.tags).toEqual(["floral", "snake"]);
   expect(r.parsed).toEqual(["x", "y"]);
   expect(r.feed).toEqual([{ code: "A1", tags: ["floral", "snake"] }, { code: "B1", tags: undefined }]);
-  expect(r.info).toContain("50% deposit");
 });
 
 test("a blank prefix numbers designs 1, 2, 3 and stays blank in settings", async ({ page }) => {
@@ -44,4 +43,16 @@ test("properties panel edits the selected design in place", async ({ page }) => 
   await page.locator("#fp_code").fill("");
   await page.locator("#fp_code").blur();
   await expect(page.locator("#fpErr")).toContainText("Code is required");
+});
+
+test("old saved website wording is ignored and dropped on the next save", async ({ page }) => {
+  await setup(page);
+  const r = await page.evaluate(async () => {
+    await DB.put({ ...(DB.get("settings") || { type: "settings", id: "settings" }), flash: { prefix: "ZZ", info: "Old words", depositPercent: 30 } });
+    const read = FlashSettings.get();
+    await FlashSettings.save({ defaultPrice: "90" });
+    return { read, saved: DB.get("settings").flash };
+  });
+  expect(r.read.prefix).toBe("ZZ");
+  for (const s of [r.read, r.saved]) { expect(s).not.toHaveProperty("info"); expect(s).not.toHaveProperty("depositPercent"); }
 });
