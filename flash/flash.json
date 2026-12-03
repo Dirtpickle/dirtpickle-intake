@@ -1,12 +1,12 @@
 {
  "version": 1,
- "updatedAt": "2026-12-01T19:44:50.303Z",
+ "updatedAt": "2026-12-03T20:24:24.590Z",
  "event": "Black Friday Flash",
- "info": "Claim a design in person at the shop. Place a 50% deposit to hold a Unique or Limited edition design. Without a deposit, it goes to whoever gets it tattooed first.",
+ "info": "",
  "items": [
   {
    "code": "BLK1",
-   "name": "",
+   "name": "Raven",
    "image": "img/BLK1-b6b4052d.jpg",
    "price": 80,
    "kind": "repeatable",
