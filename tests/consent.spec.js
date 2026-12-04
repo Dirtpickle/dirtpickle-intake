@@ -158,7 +158,7 @@ test("legacy typed initials render and their PDF hash verifies", async ({ page }
       .map(byte => byte.toString(16).padStart(2, "0")).join("");
     return { activeSource: active.source, bytes: bytes.length, hash };
   });
-  expect(result.activeSource).toBe("az-dp-2026-draft-3");
+  expect(result.activeSource).toBe("az-dp-2026-draft-4");
   expect(result.bytes).toBeGreaterThan(0);
   expect(result.hash).toMatch(/^[0-9a-f]{64}$/);
 });
