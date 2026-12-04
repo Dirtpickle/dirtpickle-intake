@@ -1,41 +1,14 @@
 {
  "version": 1,
- "updatedAt": "2026-12-03T20:24:24.590Z",
+ "updatedAt": "2026-12-04T00:48:40.086Z",
  "event": "Black Friday Flash",
  "info": "",
  "items": [
   {
    "code": "BLK1",
-   "name": "Raven",
+   "name": "",
    "image": "img/BLK1-b6b4052d.jpg",
    "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK2",
-   "name": "",
-   "image": "img/BLK2-66a9f370.jpg",
-   "price": 100,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK3",
-   "name": "",
-   "image": "img/BLK3-3a0ebd08.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK4",
-   "name": "",
-   "image": "img/BLK4-fa9e6980.jpg",
-   "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -45,6 +18,15 @@
    "name": "",
    "image": "img/BLK5-e006e514.jpg",
    "price": 120,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "BLK52",
+   "name": "",
+   "image": "img/BLK52-fa9e6980.jpg",
+   "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -71,15 +53,6 @@
    "code": "BLK8",
    "name": "",
    "image": "img/BLK8-3dd6837a.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK10",
-   "name": "",
-   "image": "img/BLK10-965e214e.jpg",
    "price": 120,
    "kind": "repeatable",
    "sheet": "Unsorted",
@@ -248,19 +221,64 @@
    "status": "available"
   },
   {
-   "code": "BLK29",
+   "code": "NEW29",
    "name": "",
-   "image": "img/BLK29-1d736e69.jpg",
+   "image": "img/NEW29-e95d2e18.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "BLK2",
+   "name": "",
+   "image": "img/BLK2-1d736e69.jpg",
    "price": 120,
    "kind": "one-off",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK30",
+   "code": "BLK3",
    "name": "",
-   "image": "img/BLK30-d33ea34b.jpg",
+   "image": "img/BLK3-66a9f370.jpg",
+   "price": 120,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "BLK4",
+   "name": "",
+   "image": "img/BLK4-3a0ebd08.jpg",
+   "price": 120,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "BLK10",
+   "name": "",
+   "image": "img/BLK10-965e214e.jpg",
+   "price": 120,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "BLK24",
+   "name": "",
+   "image": "img/BLK24-d33ea34b.jpg",
    "price": 150,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "ROOSTER",
+   "name": "",
+   "image": "img/ROOSTER-e95d2e18.jpg",
+   "price": 100,
    "kind": "one-off",
    "sheet": "Unsorted",
    "status": "available"
