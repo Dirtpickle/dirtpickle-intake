@@ -1,283 +1,265 @@
 {
  "version": 1,
- "updatedAt": "2026-12-05T14:39:45.400Z",
+ "updatedAt": "2026-12-05T15:01:11.738Z",
  "event": "Black Friday Flash",
  "info": "",
  "items": [
   {
-   "code": "BLK1",
+   "code": "NEW2",
    "name": "",
-   "image": "img/BLK1-b6b4052d.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK2",
-   "name": "",
-   "image": "img/BLK2-66a9f370.jpg",
+   "image": "img/NEW2-4ba32b4b.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK4",
+   "code": "NEW3",
    "name": "",
-   "image": "img/BLK4-fa9e6980.jpg",
+   "image": "img/NEW3-9f76226e.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK5",
+   "code": "NEW5",
    "name": "",
-   "image": "img/BLK5-e006e514.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK6",
-   "name": "",
-   "image": "img/BLK6-001315ca.jpg",
+   "image": "img/NEW5-d2f846d2.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK8",
+   "code": "NEW6",
    "name": "",
-   "image": "img/BLK8-3dd6837a.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK10",
-   "name": "",
-   "image": "img/BLK10-965e214e.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK11",
-   "name": "",
-   "image": "img/BLK11-bd8faa1c.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK12",
-   "name": "",
-   "image": "img/BLK12-39b7e859.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK13",
-   "name": "",
-   "image": "img/BLK13-638adb21.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK14",
-   "name": "",
-   "image": "img/BLK14-b6cbc36c.jpg",
+   "image": "img/NEW6-b4cccff0.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK15",
+   "code": "NEW7",
    "name": "",
-   "image": "img/BLK15-84c5b774.jpg",
+   "image": "img/NEW7-8532af27.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK16",
+   "code": "NEW8",
    "name": "",
-   "image": "img/BLK16-036d5b84.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK18",
-   "name": "",
-   "image": "img/BLK18-bfdcb596.jpg",
-   "price": 120,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L18",
-   "name": "",
-   "image": "img/L18-3a739677.jpg",
+   "image": "img/NEW8-182a2ce8.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK19",
+   "code": "NEW9",
    "name": "",
-   "image": "img/BLK19-de9ecb52.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L19",
-   "name": "",
-   "image": "img/L19-d4245d1c.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK20",
-   "name": "",
-   "image": "img/BLK20-73e0c0d6.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L20",
-   "name": "",
-   "image": "img/L20-ba231526.jpg",
+   "image": "img/NEW9-13cfa8f7.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK21",
+   "code": "NEW12",
    "name": "",
-   "image": "img/BLK21-a73f2fff.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L21",
-   "name": "",
-   "image": "img/L21-c8337e2f.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L22",
-   "name": "",
-   "image": "img/L22-0057366f.jpg",
-   "price": 80,
-   "kind": "repeatable",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L24",
-   "name": "",
-   "image": "img/L24-bd6cfdf4.jpg",
+   "image": "img/NEW12-a004f3d3.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "L25",
+   "code": "NEW13",
    "name": "",
-   "image": "img/L25-e95d2e18.jpg",
+   "image": "img/NEW13-9b2b49d7.jpg",
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK3",
+   "code": "NEW14",
    "name": "",
-   "image": "img/BLK3-3a0ebd08.jpg",
-   "price": 120,
-   "kind": "one-off",
+   "image": "img/NEW14-49b15c0d.jpg",
+   "price": 100,
+   "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK7",
+   "code": "NEW15",
    "name": "",
-   "image": "img/BLK7-418b4d6c.jpg",
+   "image": "img/NEW15-5afe31fe.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW16",
+   "name": "",
+   "image": "img/NEW16-7a378a05.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW17",
+   "name": "",
+   "image": "img/NEW17-ab0c16c3.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW18",
+   "name": "",
+   "image": "img/NEW18-9778c5e1.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW19",
+   "name": "",
+   "image": "img/NEW19-013b3d5a.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW20",
+   "name": "",
+   "image": "img/NEW20-8e4bc429.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW21",
+   "name": "",
+   "image": "img/NEW21-fa12af82.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW22",
+   "name": "",
+   "image": "img/NEW22-fb33293b.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW23",
+   "name": "",
+   "image": "img/NEW23-3a739677.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW24",
+   "name": "",
+   "image": "img/NEW24-d4245d1c.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW25",
+   "name": "",
+   "image": "img/NEW25-ba231526.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW26",
+   "name": "",
+   "image": "img/NEW26-c8337e2f.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW27",
+   "name": "",
+   "image": "img/NEW27-0057366f.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW29",
+   "name": "",
+   "image": "img/NEW29-bd6cfdf4.jpg",
+   "price": 100,
+   "kind": "repeatable",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW1",
+   "name": "",
+   "image": "img/NEW1-69f981bc.jpg",
    "price": 100,
    "kind": "one-off",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK17",
+   "code": "NEW4",
    "name": "",
-   "image": "img/BLK17-716ffab2.jpg",
-   "price": 120,
-   "kind": "one-off",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "BLK23",
-   "name": "",
-   "image": "img/BLK23-1d736e69.jpg",
-   "price": 120,
-   "kind": "one-off",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
-   "code": "L23",
-   "name": "",
-   "image": "img/L23-cdf455d0.jpg",
+   "image": "img/NEW4-f6239935.jpg",
    "price": 100,
    "kind": "one-off",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "BLK24",
+   "code": "NEW11",
    "name": "",
-   "image": "img/BLK24-d33ea34b.jpg",
-   "price": 150,
+   "image": "img/NEW11-a3e5fb16.jpg",
+   "price": 100,
    "kind": "one-off",
    "sheet": "Unsorted",
    "status": "available"
   },
   {
-   "code": "L31",
+   "code": "NEW28",
    "name": "",
-   "image": "img/L31-e95d2e18.jpg",
+   "image": "img/NEW28-cdf455d0.jpg",
+   "price": 100,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW30",
+   "name": "",
+   "image": "img/NEW30-18d24289.jpg",
    "price": 100,
    "kind": "one-off",
    "sheet": "Unsorted",
