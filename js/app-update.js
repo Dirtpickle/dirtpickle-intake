@@ -22,6 +22,8 @@ const AppUpdate = (() => {
     if (!("serviceWorker" in navigator)) return;
     const hadWorker = !!navigator.serviceWorker.controller; // first install is not an update
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadWorker) offer(); });
+    navigator.serviceWorker.ready.then(check); // on every launch
+    window.addEventListener("online", check);
     setInterval(check, CHECK_EVERY);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
   }
