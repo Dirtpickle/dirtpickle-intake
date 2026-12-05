@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-05T15:01:11.738Z",
+ "updatedAt": "2026-12-05T15:02:27.016Z",
  "event": "Black Friday Flash",
  "info": "",
  "items": [
@@ -8,7 +8,7 @@
    "code": "NEW2",
    "name": "",
    "image": "img/NEW2-4ba32b4b.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -17,7 +17,7 @@
    "code": "NEW3",
    "name": "",
    "image": "img/NEW3-9f76226e.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -26,7 +26,7 @@
    "code": "NEW5",
    "name": "",
    "image": "img/NEW5-d2f846d2.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -35,7 +35,7 @@
    "code": "NEW6",
    "name": "",
    "image": "img/NEW6-b4cccff0.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -44,7 +44,7 @@
    "code": "NEW7",
    "name": "",
    "image": "img/NEW7-8532af27.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -53,7 +53,7 @@
    "code": "NEW8",
    "name": "",
    "image": "img/NEW8-182a2ce8.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -62,7 +62,7 @@
    "code": "NEW9",
    "name": "",
    "image": "img/NEW9-13cfa8f7.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -71,7 +71,7 @@
    "code": "NEW12",
    "name": "",
    "image": "img/NEW12-a004f3d3.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -80,7 +80,7 @@
    "code": "NEW13",
    "name": "",
    "image": "img/NEW13-9b2b49d7.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -89,7 +89,7 @@
    "code": "NEW14",
    "name": "",
    "image": "img/NEW14-49b15c0d.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -98,7 +98,7 @@
    "code": "NEW15",
    "name": "",
    "image": "img/NEW15-5afe31fe.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -107,7 +107,7 @@
    "code": "NEW16",
    "name": "",
    "image": "img/NEW16-7a378a05.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -116,7 +116,7 @@
    "code": "NEW17",
    "name": "",
    "image": "img/NEW17-ab0c16c3.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -125,7 +125,7 @@
    "code": "NEW18",
    "name": "",
    "image": "img/NEW18-9778c5e1.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -134,7 +134,7 @@
    "code": "NEW19",
    "name": "",
    "image": "img/NEW19-013b3d5a.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -143,7 +143,7 @@
    "code": "NEW20",
    "name": "",
    "image": "img/NEW20-8e4bc429.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -152,7 +152,7 @@
    "code": "NEW21",
    "name": "",
    "image": "img/NEW21-fa12af82.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -161,7 +161,7 @@
    "code": "NEW22",
    "name": "",
    "image": "img/NEW22-fb33293b.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -170,7 +170,7 @@
    "code": "NEW23",
    "name": "",
    "image": "img/NEW23-3a739677.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -179,7 +179,7 @@
    "code": "NEW24",
    "name": "",
    "image": "img/NEW24-d4245d1c.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -188,7 +188,7 @@
    "code": "NEW25",
    "name": "",
    "image": "img/NEW25-ba231526.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -197,7 +197,7 @@
    "code": "NEW26",
    "name": "",
    "image": "img/NEW26-c8337e2f.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -206,7 +206,7 @@
    "code": "NEW27",
    "name": "",
    "image": "img/NEW27-0057366f.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
@@ -215,7 +215,7 @@
    "code": "NEW29",
    "name": "",
    "image": "img/NEW29-bd6cfdf4.jpg",
-   "price": 100,
+   "price": 80,
    "kind": "repeatable",
    "sheet": "Unsorted",
    "status": "available"
