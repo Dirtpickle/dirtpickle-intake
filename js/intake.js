@@ -22,6 +22,7 @@ const Intake = (() => {
     box = document.createElement("div"); box.id = "idleAsk"; box.className = "idle-ask";
     box.innerHTML = '<div class="card"><h2>Still there?</h2><p>This form will clear soon so your information stays private.</p><button class="primary" id="idleStay">I am still here</button></div>';
     document.body.appendChild(box);
+    box.querySelector("#idleStay").onclick = () => { lastTouch = Date.now(); idleAsk(false); }; // close now, not at the next timer tick
   }
   function startIdle() {
     clearInterval(idleTimer);
