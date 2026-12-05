@@ -17,6 +17,12 @@ const Consent = (() => {
       await DB.put({ ...CONTRACT, id: `tpl-default-v${v}`, version: v });
     }
   }
+  /* The check-in side holds a copy of the form that is only rewritten after a PIN unlock; never let an updated app sign an old one. */
+  const currentForm = tpl => {
+    if (tpl.source === CONTRACT.source) return tpl;
+    const version = (tpl.version || 0) + 1;
+    return { ...CONTRACT, id: `tpl-default-v${version}`, version, privacy: tpl.privacy };
+  };
   const activeTemplate = () => DB.all("template").filter(t => t.key === "default").sort((a, b) => b.version - a.version)[0];
 
   /* ---------- helpers ---------- */
@@ -85,7 +91,7 @@ const Consent = (() => {
     if (d.privacy) { heading("Privacy notice shown and acknowledged"); text(d.privacy.text, { size: 9.5 }); text(`Acknowledged ${stamp(d.privacy.at)}`, { size: 9, color: GREY }); }
 
     heading("Session");
-    kv("Session ID", d.session.id); kv("Date", stamp(d.session.createdAt)); kv("Flash design", d.session.flashName);
+    kv("Session ID", d.session.id); kv("Date", stamp(d.session.createdAt)); kv("Design", d.session.flashName);
 
     for (const [si, sec] of d.tpl.sections.entries()) {
       heading(sec.heading);
@@ -207,7 +213,7 @@ const Consent = (() => {
 
   function startIntake(P, returning) {
     if (!P || !P.template) return { error: "The check-in form is not ready. Please ask staff." };
-    K = { mode: "intake", client: {}, scan: null, noScan: false, scanOnly: false, hasFlash: !!(P.flash && P.flash.length), scannedAddress: "", frontPhoto: null, flashId: null, flashCode: "", flashName: "", returning: !!returning, tpl: P.template, relayConfigured: !!P.relayConfigured, answers: {}, contact: {}, privacyAt: null };
+    K = { mode: "intake", client: {}, scan: null, noScan: false, scanOnly: false, hasFlash: !!(P.flash && P.flash.length), scannedAddress: "", frontPhoto: null, flashId: null, flashCode: "", flashName: "", returning: !!returning, tpl: currentForm(P.template), relayConfigured: !!P.relayConfigured, answers: {}, contact: {}, privacyAt: null };
     return {};
   }
   function wirePhoneFields(root, prefix) {

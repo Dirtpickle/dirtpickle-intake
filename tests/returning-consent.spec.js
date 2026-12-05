@@ -94,3 +94,30 @@ test("another client's signed agreement never counts for this client", async ({ 
   });
   expect(result).toEqual({ reason: "no-prior", prior: null });
 });
+
+test("changed wording forces a new contract and leaves the signed one untouched", async ({ page }) => {
+  await setup(page);
+  await newClient(page, "Updated Client");
+  const clientId = await page.evaluate(() => DB.all("client").find(c => c.legalName === "Updated Client").id);
+  const old = await validPrior(page, clientId);
+  const result = await page.evaluate(async id => {
+    await DB.put({ type: "client", ...DB.get(id), idChecks: [{ at: new Date().toISOString() }] });
+    const active = Consent.activeTemplate();
+    await DB.put({ ...active, docVersion: "CHANGED" }); // same version number, different words
+    const status = await ReturningConsent.status(id);
+    await Consent.init();
+    return { mode: status.mode, reason: status.reason, signed: DB.get("prior-consent") };
+  }, clientId);
+  expect([result.mode, result.reason]).toEqual(["full", "form-changed"]);
+  expect(result.signed).toEqual(old);
+});
+
+test("check-in never signs an outdated copy of the form", async ({ page }) => {
+  await setup(page);
+  const result = await page.evaluate(() => {
+    const stale = { ...Consent.activeTemplate(), source: "az-dp-2026-draft-3", sections: [] };
+    Consent.startIntake({ template: stale }, true);
+    return { source: Consent.K().tpl.source, sections: Consent.K().tpl.sections.length, newer: Consent.K().tpl.version > stale.version };
+  });
+  expect(result).toEqual({ source: "az-dp-2026-draft-4", sections: 14, newer: true });
+});
