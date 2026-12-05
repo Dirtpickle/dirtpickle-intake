@@ -11,7 +11,8 @@ const Consent = (() => {
 
   async function init() {
     const tpls = DB.all("template");
-    if (!tpls.some(t => t.source === CONTRACT.source)) {
+    /* Check the active one: sync can bring a higher-numbered old wording from another device. */
+    if (activeTemplate()?.source !== CONTRACT.source) {
       const v = Math.max(0, ...tpls.filter(t => t.key === "default").map(t => t.version)) + 1;
       await DB.put({ ...CONTRACT, id: `tpl-default-v${v}`, version: v });
     }

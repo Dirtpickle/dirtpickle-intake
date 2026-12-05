@@ -162,3 +162,16 @@ test("legacy typed initials render and their PDF hash verifies", async ({ page }
   expect(result.bytes).toBeGreaterThan(0);
   expect(result.hash).toMatch(/^[0-9a-f]{64}$/);
 });
+
+test("a higher-numbered old wording from sync does not stay active", async ({ page }) => {
+  await setup(page);
+  const result = await page.evaluate(async () => {
+    const current = Consent.activeTemplate();
+    const version = current.version + 5;
+    await DB.put({ ...current, id: `tpl-default-v${version}`, version, source: "az-dp-2026-draft-3" });
+    await Consent.init();
+    const active = Consent.activeTemplate();
+    return { source: active.source, newer: active.version > version };
+  });
+  expect(result).toEqual({ source: "az-dp-2026-draft-4", newer: true });
+});
