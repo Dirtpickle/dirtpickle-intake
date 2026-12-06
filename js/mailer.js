@@ -58,6 +58,8 @@ const Mailer = (() => {
     } finally { retrying = false; }
   }
 
+  const waiting = () => [...DB.all("consent"), ...DB.all("countersign"), ...DB.all("aftercare")].filter(d => ["queued", "failed"].includes(d.emailStatus)).length;
+
   async function sendTest(to, relay) {
     const pdf = await PDFLib.PDFDocument.create();
     const page = pdf.addPage([240, 120]);
@@ -98,5 +100,5 @@ const Mailer = (() => {
   }
 
   addEventListener("online", () => retryAll().catch(() => {}));
-  return { sendDocument, send, retryAll, sendTest, settingsHtml, readSettings, bindSettings, configured, relayFromSettings };
+  return { sendDocument, send, retryAll, waiting, sendTest, settingsHtml, readSettings, bindSettings, configured, relayFromSettings };
 })();

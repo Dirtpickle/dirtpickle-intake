@@ -361,7 +361,7 @@ const Consent = (() => {
   };
 
   const relayOk = () => K.mode === "intake" ? !!K.relayConfigured : Mailer.configured(Mailer.relayFromSettings());
-  const emailNotice = () => ConsentCopy.notice(K.copy, relayOk());
+  const emailNotice = () => ConsentCopy.notice(K.copy, relayOk(), K.mode === "intake");
   const defaultEmail = () => (K.mode === "intake" ? (K.client || {}).email : (K.contact || {}).email) || "";
   const defaultPhone = () => (K.mode === "intake" ? (K.client || {}).phone : (K.contact || {}).phone) || "";
   screens.kSign = {

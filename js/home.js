@@ -3,6 +3,7 @@
 screens.home = {
   html: () => `${bar()}
     ${(() => { const n = Intake.takeNotice(); return n ? `<div class="banner ok">${esc(n)}.</div>` : ""; })()}
+    ${(() => { const n = Mailer.waiting(); return n ? `<div class="banner warn" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1">${n} email${n === 1 ? " has" : "s have"} not been sent yet (no internet, or the email setup needs a look).</span><button class="small" data-go="documents">Documents</button></div>` : ""; })()}
     ${Backup.overdue() ? `<div class="banner warn" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1">${esc(Backup.overdue())} Make a backup.</span><button class="small" data-go="backup">Back up now</button></div>` : ""}
     <div class="grid">
       <button class="tile primary" data-go="clientForm">NEW CLIENT<small>Register a new client</small></button>

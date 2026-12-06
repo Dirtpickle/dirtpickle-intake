@@ -39,10 +39,11 @@ const ConsentCopy = (() => {
     return validEmail(to) ? { wants: true, to, ...textFields } : { error: "Enter a valid email address: your signed contract is emailed to you." };
   }
 
-  function notice(copy, relayOk) {
+  function notice(copy, relayOk, delayed) {
     const email = copy && copy.onFile ? "A copy of this signed agreement will be emailed to the address we have on file." : copy && copy.wants ? `A copy of this signed agreement will be emailed to <b>${esc(copy.to)}</b>. If you do not see it soon, please check your junk or spam folder.` : `${relayOk ? "No copy will be emailed." : "Ask the artist for a copy."}`;
+    const later = delayed && copy && (copy.wants || copy.onFile) ? " It is sent when the artist next opens the app, so it may not arrive right away." : "";
     const text = copy && copy.text ? ` The artist will text a copy to <b>${esc(copy.phone)}</b>.` : "";
-    return `<div class="banner ${copy && (copy.wants || copy.text) ? "ok" : "warn"}" style="font-weight:400">${email}${text}</div>`;
+    return `<div class="banner ${copy && (copy.wants || copy.text) ? "ok" : "warn"}" style="font-weight:400">${email}${later}${text}</div>`;
   }
 
   return { html, bind, read, notice };
