@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-08T20:18:47.166Z",
+ "updatedAt": "2026-12-08T20:32:38.578Z",
  "event": "Black Friday Flash",
  "info": "",
  "items": [
@@ -257,15 +257,6 @@
    "status": "available"
   },
   {
-   "code": "29",
-   "name": "Dragon Cat",
-   "image": "img/29-4f876424.jpg",
-   "price": 125,
-   "kind": "one-off",
-   "sheet": "Unsorted",
-   "status": "available"
-  },
-  {
    "code": "30",
    "name": "Demon Cat",
    "image": "img/30-31a196c4.jpg",
@@ -305,6 +296,15 @@
    "code": "34",
    "name": "Shrike Cat",
    "image": "img/34-43a54639.jpg",
+   "price": 125,
+   "kind": "one-off",
+   "sheet": "Unsorted",
+   "status": "available"
+  },
+  {
+   "code": "NEW35",
+   "name": "Dragon Cat",
+   "image": "img/NEW35-7118e97a.jpg",
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
