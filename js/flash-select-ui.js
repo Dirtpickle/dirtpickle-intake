@@ -12,7 +12,7 @@ const FlashSelectUI = (() => {
   const bottom = () => active ? `<div class="flash-bulk-bar"><span>${selected.size} selected</span><div class="actions"><button class="small" data-bulk-action="delete">${deleteArmed ? "Tap again to delete" : "Delete"}</button><button class="small" data-bulk-action="repeatable">Make Repeatable</button><button class="small" data-bulk-action="one-off">Make Unique</button><button class="small" data-bulk-action="limited">Make Limited edition</button><button class="small" data-bulk-action="quantity">Set quantity</button><button class="small" data-bulk-action="addtags">Add tags</button><button class="small" data-bulk-action="removetags">Remove tags</button><button class="small" data-bulk-action="price">Set price</button><button class="small" data-bulk-action="sheet">Set sheet</button><button class="small" data-bulk-action="hold">Hold</button><button class="small" data-bulk-action="release">Release</button><button class="small" data-bulk-action="sold">Mark sold</button><button class="small" data-bulk-action="hide">Hide</button><button class="small" data-bulk-action="show">Show</button><button class="small" data-bulk-action="top">Move to top</button><button class="small" data-bulk-action="bottom">Move to bottom</button></div></div>` : "";
   function header() { const note = notice ? `<div class="banner warn">${esc(notice)}</div>` : ""; notice = ""; return `${note}<div class="flash-search"><label for="flashSearch">Search flash</label><input id="flashSearch" value="${esc(query)}" placeholder="Code or name"></div>`; }
   function leave() { selected.clear(); deleteArmed = false; }
-  function refresh() { go("flash"); }
+  function refresh() { const y = window.scrollY; go("flash", {}, { replace: true }); window.scrollTo(0, y); } /* redraw in place: no jump to the top */
   function publish() { if (typeof FlashPublish !== "undefined") FlashPublish.changed(); }
   function message(text) { notice = notice ? `${notice} ${text}` : text; }
   async function bulk(action) {
@@ -63,7 +63,7 @@ const FlashSelectUI = (() => {
         const f = Flash.get([...selected][0]);
         root.insertAdjacentHTML("beforeend", bottom());
         root.querySelector(".flash-bulk-bar").insertAdjacentHTML("afterbegin", FlashPanel.html(f));
-        FlashPanel.bind(root, f, () => { const y = window.scrollY; go("flash"); window.scrollTo(0, y); });
+        FlashPanel.bind(root, f, refresh);
       } else if (selected.size && !root.querySelector(".flash-bulk-bar")) root.insertAdjacentHTML("beforeend", bottom());
       root.querySelectorAll("[data-flash-select]").forEach(input => input.checked = selected.has(input.dataset.flashSelect));
       root.querySelectorAll("[data-bulk-action]").forEach(button => button.disabled = selected.size === 0);

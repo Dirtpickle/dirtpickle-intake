@@ -56,3 +56,18 @@ test("old saved website wording is ignored and dropped on the next save", async 
   expect(r.read.prefix).toBe("ZZ");
   for (const s of [r.read, r.saved]) { expect(s).not.toHaveProperty("info"); expect(s).not.toHaveProperty("depositPercent"); }
 });
+
+test("selecting a design does not jump to the top of the list", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => {
+    for (let i = 1; i <= 40; i++) await DB.put({ type: "flash", id: "s" + i, code: "S" + i, kind: "repeatable", status: "available", sheet: "S", order: i });
+    go("flash");
+  });
+  const card = page.locator('.fitem[data-id="s30"]');
+  await card.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(300);
+  await card.click({ position: { x: 20, y: 20 } });
+  await expect(page.locator(".flash-panel")).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 200);
+});
