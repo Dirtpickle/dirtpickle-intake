@@ -34,7 +34,7 @@ const FlashGallery = (() => {
   function html() {
     const all = Flash.list(), tags = tagsInUse(), shown = FlashOrder.sorted(visible()), filtered = !!(kindFilter || tagFilter || FlashSelectUI.search());
     const kinds = chip("kind", "", `All (${all.length})`, !kindFilter) + Flash.KINDS.map(k => chip("kind", k, Flash.kindLabel(k), kindFilter === k)).join("");
-    const tagRow = tags.length ? `<div class="chips">${chip("tag", "", "All tags", !tagFilter)}${tags.map(t => chip("tag", t, "#" + t, tagFilter === t)).join("")}</div>` : "";
+    const tagRow = `<div class="chips"><strong>Filter by tag:</strong> ${chip("tag", "", "All", !tagFilter)}${tags.map(t => chip("tag", t, "#" + t, tagFilter === t)).join("") || '<span class="mute">No tags yet. Select designs, then tap Add tags.</span>'}</div>`;
     return `${bar("Flash", { back: "home" })}<div class="actions flash-top"><button class="primary" data-go="flashImport">Add pictures</button><button data-go="flashGroups">Groups</button><button data-go="flashSettings">Settings</button><button class="ghost" data-go="queue">Queue</button></div>
       <div class="card"><span id="flashPublishStatus">${typeof FlashPublish === "undefined" ? "Website: not published yet" : FlashPublish.status()}</span> <button class="primary" id="flashPublish">Publish to website</button></div>
       <div class="chips">${kinds}</div>${tagRow}

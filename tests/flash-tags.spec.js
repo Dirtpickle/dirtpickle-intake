@@ -98,3 +98,10 @@ test("the Flash list shows your groups and filters by tag; the Groups screen add
   await page.locator("#addGroup").click();
   await expect(page.locator(".row[data-group='Dragons']")).toBeVisible();
 });
+
+test("the tag filter is always visible, even before any tags exist", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => { await DB.put({ type: "flash", id: "n1", code: "N1", name: "Plain", kind: "repeatable", status: "available", order: 1 }); go("flash"); });
+  await expect(page.getByText("Filter by tag:")).toBeVisible();
+  await expect(page.getByText("No tags yet")).toBeVisible();
+});
