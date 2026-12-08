@@ -45,6 +45,13 @@ const Flash = (() => {
     }
   }
 
+  const label = f => f.name || "Untitled";
+  /* Codes are gone from the screens; each design keeps a hidden key for its picture file name and old sessions. */
+  function newKey() {
+    const used = new Set(DB.all("flash").map(f => f.code));
+    let key; do key = "D" + Math.random().toString(36).slice(2, 8).toUpperCase(); while (used.has(key));
+    return key;
+  }
   function list() { return DB.all("flash").map(normalize); }
   function get(id) { const item = DB.get(id); return item ? normalize(item) : null; }
   function available(item) { return item.kind === "limited" ? item.sold < item.quantity : item.status === "available"; }
@@ -96,5 +103,5 @@ const Flash = (() => {
     return DB.put({ ...item, sold: item.sold - 1, status: "available" });
   }
 
-  return { KINDS, STATUSES, kindLabel, normalize, migrateAll, list, get, available, claim, complete, release, hold, markSold, sellOne, putBackOne };
+  return { KINDS, STATUSES, kindLabel, label, newKey, normalize, migrateAll, list, get, available, claim, complete, release, hold, markSold, sellOne, putBackOne };
 })();

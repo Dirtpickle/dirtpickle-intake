@@ -7,7 +7,7 @@ const FlashBulk = (() => {
 
   function sessionUses(ids) {
     const wanted = new Set(ids);
-    return DB.all("session").filter(s => wanted.has(s.flashId)).map(s => ({ id: s.flashId, code: Flash.get(s.flashId)?.code || s.flashCode || s.flashId }));
+    return DB.all("session").filter(s => wanted.has(s.flashId)).map(s => ({ id: s.flashId, code: Flash.label(Flash.get(s.flashId) || {}) }));
   }
 
   async function apply(action, ids, value = "") {
@@ -29,7 +29,7 @@ const FlashBulk = (() => {
       else if (action === "addtags") await save(item, { tags: FlashTags.add(item, FlashTags.parse(value)) });
       else if (action === "removetags") await save(item, { tags: FlashTags.remove(item, FlashTags.parse(value)) });
       else if (action === "price") await save(item, { price: value });
-      else if (action === "sheet") await save(item, { sheet: value || "Unsorted" });
+      else if (action === "sheet") await save(item, { sheet: FlashGroups.resolve(value) });
       else if (action === "hold") await Flash.hold(item.id);
       else if (action === "release") await Flash.release(item.id);
       else if (action === "sold") await Flash.markSold(item.id);

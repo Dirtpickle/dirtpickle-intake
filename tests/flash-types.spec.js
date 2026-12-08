@@ -23,7 +23,7 @@ test("limited feed has remaining, and strict item keys", async ({ page }) => {
   ], { event: "Friday", now: "2026-11-27T10:00:00.000Z" }));
   expect(result).toMatchObject({ event: "Friday" });
   expect(result.items[0]).toMatchObject({ kind: "limited", quantity: 5, remaining: 3, status: "available" });
-  expect(Object.keys(result.items[0]).sort()).toEqual(["code", "image", "kind", "name", "price", "quantity", "remaining", "sheet", "status"]);
+  expect(Object.keys(result.items[0]).sort()).toEqual(["code", "group", "image", "kind", "name", "price", "quantity", "remaining", "sheet", "status"]);
   expect(Object.keys(result).sort()).toEqual(["event", "items", "updatedAt", "version"]);
 });
 
@@ -31,12 +31,12 @@ test("flash settings merge defaults and import uses saved defaults", async ({ pa
   await setup(page);
   const result = await page.evaluate(async () => {
     const defaults = FlashSettings.get();
-    await FlashSettings.save({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: " blk " });
+    await FlashSettings.save({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4 });
     const saved = FlashSettings.get();
     return { defaults, saved, stored: DB.get("settings").flash };
   });
-  expect(result.defaults).toMatchObject({ defaultKind: "repeatable", defaultPrice: "100", defaultQuantity: 5, prefix: "BLK" });
-  expect(result.saved).toMatchObject({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4, prefix: "BLK" });
+  expect(result.defaults).toMatchObject({ defaultKind: "repeatable", defaultPrice: "100", defaultQuantity: 5 });
+  expect(result.saved).toMatchObject({ defaultKind: "limited", defaultPrice: "125", defaultQuantity: 4 });
   expect(result.stored).toMatchObject({ defaultKind: "limited", defaultQuantity: 4 });
 });
 

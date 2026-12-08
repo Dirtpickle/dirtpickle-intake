@@ -14,9 +14,9 @@ test("public flash feed allowlists fields, maps status and excludes hidden", asy
     return { feed, keys: Object.keys(feed.items[0]).sort(), images: await FlashFeed.images(rows) };
   });
   expect(result.feed).toMatchObject({ version: 1, updatedAt: "2026-11-27T10:00:00.000Z", event: "Friday" });
-  expect(result.feed.items.map(i => i.status)).toEqual(["available", "hold"]);
-  expect(result.keys).toEqual(["code", "image", "kind", "name", "price", "sheet", "status"]);
-  expect(result.feed.items[1].image).toMatch(/^img\/HOLD1-[0-9a-f]{8}\.jpg$/);
+  expect(result.feed.items.map(i => i.status)).toEqual(["hold", "available"]);
+  expect(result.keys).toEqual(["code", "group", "image", "kind", "name", "price", "sheet", "status"]);
+  expect(result.feed.items[0].image).toMatch(/^img\/HOLD1-[0-9a-f]{8}\.jpg$/);
   expect(result.images[0].base64).toBe("/9j/4AAQSkZJRg==");
 });
 
@@ -63,7 +63,7 @@ test("old flash records without picture still migrate", async ({ page }) => {
   expect(result).toEqual({ picture: undefined, status: "available", kind: "one-off" });
 });
 
-test("import, reorder, and assign codes in order", async ({ page }) => {
+test("import gives hidden keys, reorder works, and there is no code screen", async ({ page }) => {
   await setup(page);
   await page.evaluate(() => go("flashImport"));
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
@@ -72,15 +72,12 @@ test("import, reorder, and assign codes in order", async ({ page }) => {
     { name: "second-file.png", mimeType: "image/png", buffer: png }
   ]);
   await expect(page.locator("#flashImportResult")).toContainText("New designs: 2");
+  const keys = await page.evaluate(() => Flash.list().map(f => f.code));
+  expect(new Set(keys).size).toBe(2);
   await page.evaluate(() => go("flash"));
-  await page.locator('.fitem', { hasText: "NEW2" }).locator('[data-flash-action="up"]').click();
-  await expect.poll(() => page.evaluate(() => FlashOrder.sorted(Flash.list())[0].code)).toBe("NEW2");
-  await page.evaluate(() => go("flashCodes"));
-  await page.locator("#codesPrefix").fill("blk");
-  await page.locator("#codesGo").click();
-  await expect.poll(() => page.evaluate(() => FlashOrder.sorted(Flash.list()).map(f => f.code).join(","))).toBe("BLK1,BLK2");
-  const first = await page.evaluate(() => FlashOrder.sorted(Flash.list())[0].picture.slice(0, 10));
-  expect(first).toBe("data:image");
-  const feed = await page.evaluate(async () => (await FlashFeed.build(Flash.list())).items.map(i => i.code).join(","));
-  expect(feed).toBe("BLK1,BLK2");
+  await expect(page.locator("body")).not.toContainText("Assign codes");
+  const second = await page.evaluate(() => FlashOrder.sorted(Flash.list())[1].id);
+  await page.locator(".fitem[data-id='" + second + "'] [data-flash-action='up']").click();
+  await expect.poll(() => page.evaluate(() => FlashOrder.sorted(Flash.list())[0].id)).toBe(second);
+  expect(await page.evaluate(() => typeof screens.flashCodes)).toBe("undefined");
 });

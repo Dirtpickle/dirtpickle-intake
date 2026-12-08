@@ -11,7 +11,7 @@ async function seed(page) {
 
 test("select all respects search and delete needs a second tap", async ({ page }) => {
   await setup(page); await seed(page); await page.evaluate(() => go("flash"));
-  await page.locator("#flashSearch").fill("alpha");
+  await page.locator("#flashSearch").fill("moon");
   await page.getByRole("button", { name: "Select all" }).click();
   await expect(page.locator(".flash-bulk-bar")).toContainText("1 selected");
   await page.getByRole("button", { name: "Delete", exact: true }).click();
@@ -29,7 +29,7 @@ test("bulk data actions protect sessions and preserve relative moves", async ({ 
     await FlashBulk.apply("top", ["fm-c"]);
     return { refused: refused.refused.map(x => x.code), kept: !!DB.get("fm-a"), price: DB.get("fm-a").price, order: FlashOrder.sorted(Flash.list()).map(x => x.code) };
   });
-  expect(result).toEqual({ refused: ["ALPHA"], kept: true, price: "75", order: ["GAMMA", "ALPHA"] });
+  expect(result).toEqual({ refused: ["Moon"], kept: true, price: "75", order: ["GAMMA", "ALPHA"] });
 });
 
 test("bulk kind and lifecycle actions skip repeatables", async ({ page }) => {
@@ -48,9 +48,9 @@ test("bulk kind and lifecycle actions skip repeatables", async ({ page }) => {
 
 test("search keeps focus while typing and the delete prompt stays visible", async ({ page }) => {
   await setup(page); await seed(page); await page.evaluate(() => go("flash"));
-  await page.locator("#flashSearch").pressSequentially("alp");
+  await page.locator("#flashSearch").pressSequentially("mo");
   await expect(page.locator("#flashSearch")).toBeFocused();
-  await expect(page.locator("#flashSearch")).toHaveValue("alp");
+  await expect(page.locator("#flashSearch")).toHaveValue("mo");
   await page.getByRole("button", { name: "Select all" }).click();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page.locator(".banner.warn")).toContainText("Delete 1 designs?");
@@ -63,5 +63,5 @@ test("tick boxes are always there, the bar appears only with a selection, Edit o
   await page.locator("[data-flash-select]").first().check();
   await expect(page.locator(".flash-bulk-bar")).toContainText("1 selected");
   await page.locator('.fitem button[data-go="flashEdit"]').first().click();
-  await expect(page.locator("#f_code")).toBeVisible();
+  await expect(page.locator("#f_name")).toBeVisible();
 });

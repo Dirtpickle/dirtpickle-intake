@@ -4,7 +4,7 @@ const { setup, lock } = require("./helpers/app");
 test("check-in asks flash or custom", async ({ page }) => {
   await setup(page); await lock(page);
   const open = () => page.evaluate(async () => {
-    await DB.setPublic({ ...(await DB.getPublic()), flash: [{ id: "f1", code: "A1", name: "Rose" }] });
+    await DB.setPublic({ ...(await DB.getPublic()), flash: [{ id: "f1", code: "A1", name: "Rose", sheet: "Cats", tags: ["floral"] }] });
     await Intake.enter();
     Consent.startIntake(await DB.getPublic());
     go("iFlash");
@@ -12,8 +12,11 @@ test("check-in asks flash or custom", async ({ page }) => {
   await open();
   await expect(page.getByRole("heading", { name: "Your tattoo" })).toBeVisible();
   await page.locator('[data-design="flash"]').click();
-  await page.locator('[data-pick="A1"]').click();
-  expect(await page.evaluate(() => Consent.K().flashName)).toBe("A1 - Rose");
+  await page.locator("#i_flashSearch").fill("zzz");
+  await expect(page.locator('.fitem[data-pick="f1"]')).toBeHidden();
+  await page.locator("#i_flashSearch").fill("flor");
+  await page.locator('.fitem[data-pick="f1"]').click();
+  expect(await page.evaluate(() => Consent.K().flashName)).toBe("Rose");
   await open();
   await page.locator('[data-design="custom"]').click();
   expect(await page.evaluate(() => [Consent.K().flashName, cur.name])).toEqual(["Custom", "kQuestions"]);

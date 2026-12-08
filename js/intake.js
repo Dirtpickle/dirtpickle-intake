@@ -121,29 +121,39 @@ const Intake = (() => {
     if (design === "custom") { Object.assign(K, { designType: "", flashId: null, flashCode: "", flashName: "Custom" }); go("kQuestions"); return; }
     K.designType = design; go("iFlash", {}, { replace: true });
   }
+  /* Flash picker: your groups as sections; search by name or tag. Filtering only shows/hides cards, so typing never redraws. */
+  const flashCard = f => `<div class="fitem" data-pick="${esc(f.id)}" data-find="${esc(((f.name || "") + " " + (f.tags || []).join(" ")).toLowerCase())}" data-tags="${esc((f.tags || []).join("|"))}"><strong>${esc(f.name || "Flash design")}</strong><div class="sub">${f.price || f.price === 0 ? "$" + esc(f.price) : ""}</div></div>`;
+  function flashSections(items) {
+    const groups = [...new Set(items.map(f => f.sheet || "Unsorted"))];
+    return groups.map(g => `<section class="fsec"><h3 class="fgroup">${esc(g)}</h3><div class="fgrid">${items.filter(f => (f.sheet || "Unsorted") === g).map(flashCard).join("")}</div></section>`).join("");
+  }
+  let flashTag = "";
+  function flashFilter(root) {
+    const q = $("#i_flashSearch", root).value.trim().toLowerCase(), tag = flashTag;
+    root.querySelectorAll(".fitem[data-pick]").forEach(c => { c.hidden = !((!q || c.dataset.find.includes(q)) && (!tag || c.dataset.tags.split("|").includes(tag))); });
+    root.querySelectorAll(".fsec").forEach(sec => { sec.hidden = !sec.querySelector(".fitem:not([hidden])"); });
+  }
   screens.iFlash = {
     html() {
       const K = Consent.K();
       if (K.designType !== "flash") return designChoice(K);
-      const items = (P.flash || []).slice().sort((a, b) => (a.code || "").localeCompare(b.code || ""));
-      const m = n => n || n === 0 ? "$" + n : "";
-      return `${head()}<h2 style="margin:0 0 12px">Your tattoo</h2><label for="i_flashCode">Type the code of your flash design</label><input id="i_flashCode" autocapitalize="characters" autocomplete="off"><div id="iFlashMsg" class="sub"></div>
-        <div class="actions" style="margin:0 0 16px"><button class="primary" data-pick="">I haven't chosen yet</button><button class="ghost" data-design="">‹ Back</button></div>
-        <div class="fgrid">${items.map(f => `<div class="fitem" data-pick="${esc(f.code)}"><strong>${esc(f.code)}</strong><div>${esc(f.name || "")}</div><div class="sub">${m(f.price)}</div></div>`).join("")}</div><button class="primary" id="iFlashNext">Continue</button>`;
+      const items = P.flash || [], tags = [...new Set(items.flatMap(f => f.tags || []))].sort();
+      return `${head()}<h2 style="margin:0 0 12px">Your tattoo</h2><input id="i_flashSearch" placeholder="Search by name or tag" autocomplete="off">
+        ${tags.length ? `<div class="chips" style="margin-top:10px"><button class="small primary" data-tag="">All</button>${tags.map(t => `<button class="small" data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : ""}
+        <div class="actions" style="margin:10px 0 16px"><button class="primary" data-pick="">I haven't chosen yet</button><button class="ghost" data-design="">‹ Back</button></div>
+        ${flashSections(items)}`;
     },
     bind(root) {
       const K = Consent.K();
-      root.onclick = e => { const d = e.target.closest("[data-design]"); if (d) chooseDesign(K, d.dataset.design); };
-      if (K.designType !== "flash") return;
-      const input = $("#i_flashCode", root), msg = $("#iFlashMsg", root);
-      const money = n => n || n === 0 ? "$" + n : "";
-      input.oninput = () => { input.value = input.value.toUpperCase(); const f = FlashCode.find(P.flash || [], input.value); msg.textContent = f ? `Found: ${f.code} ${f.name || ""} ${money(f.price)}` : input.value.trim() ? "That code isn't on the list. Check the sheet, or continue and the artist will sort it out." : ""; };
-      $("#iFlashNext", root).onclick = () => { const f = FlashCode.find(P.flash || [], input.value); K.flashId = f ? f.id : null; K.flashCode = input.value.trim() ? FlashCode.normalize(input.value) : ""; K.flashName = f ? (f.code + (f.name ? " - " + f.name : "")) : K.flashCode; go("kQuestions"); };
+      flashTag = "";
+      if (K.designType === "flash") $("#i_flashSearch", root).oninput = () => flashFilter(root);
       root.onclick = e => {
         const d = e.target.closest("[data-design]"); if (d) { chooseDesign(K, d.dataset.design); return; }
+        const tag = e.target.closest("[data-tag]");
+        if (tag) { flashTag = tag.dataset.tag; root.querySelectorAll("[data-tag]").forEach(b => b.classList.toggle("primary", b === tag)); flashFilter(root); return; }
         const t = e.target.closest("[data-pick]"); if (!t) return;
-        const f = FlashCode.find(P.flash || [], t.dataset.pick);
-        K.flashId = f ? f.id : null; K.flashCode = f ? f.code : ""; K.flashName = f ? (f.code + (f.name ? " - " + f.name : "")) : "";
+        const f = (P.flash || []).find(x => x.id === t.dataset.pick);
+        K.flashId = f ? f.id : null; K.flashCode = f ? f.code : ""; K.flashName = f ? (f.name || "Flash design") : "";
         go("kQuestions");
       };
     }
@@ -178,7 +188,7 @@ const Intake = (() => {
         const conflict = prior ? !!prior.flashConflict : !!(f && f.status !== "available");
         if (conflict) unmatchedFlash++;
         const sess = { type: "session", id: p.session.id, clientId: c.id, createdAt: p.submittedAt, status: "ready", tattoo: {}, segments: [],
-          flashId: f ? f.id : null, flashCode: f ? f.code : (p.session.flashCode || ""), flashName: f ? `${f.code}${f.name ? " - " + f.name : ""}` : (p.session.flashCode || p.session.flashName || ""), price: f ? (f.price ?? "") : "", deposit: "", paid: "", payMethod: "", notes: "",
+          flashId: f ? f.id : null, flashCode: f ? f.code : (p.session.flashCode || ""), flashName: f ? Flash.label(f) : (p.session.flashCode || p.session.flashName || ""), price: f ? (f.price ?? "") : "", deposit: "", paid: "", payMethod: "", notes: "",
           consentId: p.consent.id, flashConflict: conflict, source: "intake" };
         if (!prior) {
           try { await DB.put(sess); } catch (_) { /* already imported */ }

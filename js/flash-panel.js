@@ -7,21 +7,18 @@ const FlashPanel = (() => {
 
   function html(f) {
     const limited = f.kind === "limited", one = f.kind === "one-off";
-    return `<div class="flash-panel" data-panel="${esc(f.id)}"><div class="fp-head"><strong>${esc(f.code)}</strong><span class="mute">Changes save as you go</span></div><div id="fpErr"></div><div class="fp-grid">
-      ${F("code", "Code", f.code, 'autocapitalize="characters"')}${F("name", "Name", f.name || "")}${F("price", "Price", f.price || "", 'inputmode="decimal"')}
+    return `<div class="flash-panel" data-panel="${esc(f.id)}"><div class="fp-head"><strong>${esc(Flash.label(f))}</strong><span class="mute">Changes save as you go</span></div><div id="fpErr"></div><div class="fp-grid">
+      ${F("name", "Name", f.name || "")}${F("price", "Price", f.price || "", 'inputmode="decimal"')}
       ${select("kind", "Type", Flash.KINDS.map(k => [k, Flash.kindLabel(k)]), f.kind)}
       ${limited ? F("quantity", "Quantity", f.quantity || 1, 'type="number" min="1" step="1"') : ""}
       ${one ? select("status", "Status", Flash.STATUSES.map(s => [s, s]), f.status) : ""}
-      ${F("tags", "Tags (comma separated)", FlashTags.text(f))}${F("sheet", "Sheet", f.sheet || "")}${F("notes", "Notes", f.notes || "")}
+      ${F("tags", "Tags (comma separated)", FlashTags.text(f))}${F("sheet", "Group", f.sheet || FlashGroups.DEFAULT, 'list="fpGroups"')}<datalist id="fpGroups">${FlashGroups.list().map(g => `<option value="${esc(g)}">`).join("")}</datalist>${F("notes", "Notes", f.notes || "")}
       <div class="fp-field"><label for="fp_picture">Replace picture</label><input id="fp_picture" type="file" accept="image/*"></div></div></div>`;
   }
 
   async function apply(f, root) {
     const v = k => (root.querySelector("#fp_" + k)?.value ?? "").trim();
-    const code = FlashCode.normalize(v("code"));
-    if (!code) throw new Error("Code is required.");
-    if (FlashCode.find(Flash.list().filter(x => x.id !== f.id), code)) throw new Error("That code already exists.");
-    const kind = v("kind"), next = { ...f, code, name: v("name"), price: v("price"), tags: FlashTags.parse(v("tags")), sheet: v("sheet") || "Unsorted", notes: v("notes"), kind };
+    const kind = v("kind"), next = { ...f, name: v("name"), price: v("price"), tags: FlashTags.parse(v("tags")), sheet: FlashGroups.resolve(v("sheet")), notes: v("notes"), kind };
     if (kind === "limited") {
       next.quantity = Math.max(1, parseInt(v("quantity"), 10) || f.quantity || FlashSettings.get().defaultQuantity);
       next.sold = f.kind === "limited" ? f.sold || 0 : 0;

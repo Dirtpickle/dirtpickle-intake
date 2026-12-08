@@ -17,16 +17,27 @@ test("tags parse, bulk add/remove, and appear in the public feed only when set",
   expect(r.feed).toEqual([{ code: "A1", tags: ["floral", "snake"] }, { code: "B1", tags: undefined }]);
 });
 
-test("a blank prefix numbers designs 1, 2, 3 and stays blank in settings", async ({ page }) => {
+test("groups: make, order, rename, remove, and the list follows them", async ({ page }) => {
   await setup(page);
   const r = await page.evaluate(async () => {
-    await DB.put({ type: "flash", id: "a", code: "X", kind: "repeatable", status: "available", order: 1 });
-    await DB.put({ type: "flash", id: "b", code: "Y", kind: "repeatable", status: "available", order: 2 });
-    await FlashSettings.save({ prefix: "" });
-    await FlashOrder.assignCodes(FlashSettings.get().prefix);
-    return { prefix: FlashSettings.get().prefix, codes: FlashOrder.sorted(Flash.list()).map(f => f.code) };
+    await DB.put({ type: "flash", id: "a", code: "X1", name: "Tom", kind: "repeatable", status: "available", sheet: "Sheet 1", order: 1 });
+    await DB.put({ type: "flash", id: "b", code: "X2", name: "Kitten", kind: "one-off", status: "available", sheet: "Unsorted", order: 2 });
+    await FlashGroups.add("Cats");
+    await FlashBulk.apply("sheet", ["a", "b"], " cats ");
+    const afterSet = FlashGroups.list();
+    await FlashGroups.add("Skulls");
+    await FlashGroups.move("Skulls", -1);
+    const moved = FlashGroups.list();
+    await FlashGroups.rename("Cats", "Cats and kittens");
+    const renamed = FlashOrder.sorted(Flash.list()).map(f => f.sheet);
+    await FlashGroups.remove("Cats and kittens");
+    return { afterSet, moved, renamed, removed: Flash.list().map(f => f.sheet), feed: (await FlashFeed.build(Flash.list())).items.map(i => i.group) };
   });
-  expect(r).toEqual({ prefix: "", codes: ["1", "2"] });
+  expect(r.afterSet).toContain("Cats"); expect(r.afterSet).not.toContain("cats");
+  expect(r.moved.indexOf("Skulls")).toBeLessThan(r.moved.indexOf("Cats"));
+  expect(r.renamed).toEqual(["Cats and kittens", "Cats and kittens"]);
+  expect(r.removed).toEqual(["Unsorted", "Unsorted"]);
+  expect(r.feed).toEqual(["Unsorted", "Unsorted"]);
 });
 
 test("properties panel edits the selected design in place", async ({ page }) => {
@@ -40,9 +51,7 @@ test("properties panel edits the selected design in place", async ({ page }) => 
   await expect(page.locator("#fp_name")).toHaveValue("Rose");
   const f = await page.evaluate(() => DB.get("p1"));
   expect(f).toMatchObject({ name: "Rose", price: "75", tags: ["floral", "rose"] });
-  await page.locator("#fp_code").fill("");
-  await page.locator("#fp_code").blur();
-  await expect(page.locator("#fpErr")).toContainText("Code is required");
+  await expect(page.locator("#fp_code")).toHaveCount(0);
 });
 
 test("old saved website wording is ignored and dropped on the next save", async ({ page }) => {
@@ -53,7 +62,7 @@ test("old saved website wording is ignored and dropped on the next save", async 
     await FlashSettings.save({ defaultPrice: "90" });
     return { read, saved: DB.get("settings").flash };
   });
-  expect(r.read.prefix).toBe("ZZ");
+  expect(r.read).not.toHaveProperty("prefix");
   for (const s of [r.read, r.saved]) { expect(s).not.toHaveProperty("info"); expect(s).not.toHaveProperty("depositPercent"); }
 });
 
@@ -70,4 +79,22 @@ test("selecting a design does not jump to the top of the list", async ({ page })
   await card.click({ position: { x: 20, y: 20 } });
   await expect(page.locator(".flash-panel")).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 200);
+});
+
+test("the Flash list shows your groups and filters by tag; the Groups screen adds one", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => {
+    await DB.put({ type: "flash", id: "g1", code: "K1", name: "Tom", kind: "repeatable", status: "available", sheet: "Cats", tags: ["floral"], order: 1 });
+    await DB.put({ type: "flash", id: "g2", code: "K2", name: "Skull", kind: "repeatable", status: "available", sheet: "Skulls", tags: ["dark"], order: 2 });
+    go("flash");
+  });
+  await expect(page.locator("h3.fgroup")).toHaveText([/Cats \(1\)/, /Skulls \(1\)/]);
+  await expect(page.locator("body")).not.toContainText("Assign codes");
+  await page.locator('[data-tag="dark"]').click();
+  await expect(page.locator(".fitem")).toHaveCount(1);
+  await expect(page.locator(".fitem")).toContainText("Skull");
+  await page.evaluate(() => go("flashGroups"));
+  await page.locator("#newGroup").fill("Dragons");
+  await page.locator("#addGroup").click();
+  await expect(page.locator(".row[data-group='Dragons']")).toBeVisible();
 });
