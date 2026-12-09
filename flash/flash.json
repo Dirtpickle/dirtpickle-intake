@@ -1,8 +1,7 @@
 {
  "version": 1,
- "updatedAt": "2026-12-09T03:16:30.029Z",
+ "updatedAt": "2026-12-09T03:29:34.296Z",
  "event": "Black Friday Flash",
- "info": "",
  "items": [
   {
    "code": "1",
@@ -11,6 +10,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "animal",
+    "bird"
+   ],
    "status": "available"
   },
   {
@@ -20,6 +24,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "bug"
+   ],
    "status": "available"
   },
   {
@@ -29,6 +38,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird"
+   ],
    "status": "available"
   },
   {
@@ -38,6 +51,12 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "anime",
+    "manga"
+   ],
    "status": "available"
   },
   {
@@ -47,6 +66,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "food"
+   ],
    "status": "available"
   },
   {
@@ -56,6 +80,12 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "animal",
+    "fish"
+   ],
    "status": "available"
   },
   {
@@ -65,6 +95,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "plant"
+   ],
    "status": "available"
   },
   {
@@ -74,6 +109,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "other"
+   ],
    "status": "available"
   },
   {
@@ -83,6 +122,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "mushroom"
+   ],
    "status": "available"
   },
   {
@@ -92,6 +135,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "food"
+   ],
    "status": "available"
   },
   {
@@ -101,6 +148,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "skull"
+   ],
    "status": "available"
   },
   {
@@ -110,6 +161,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "skull"
+   ],
    "status": "available"
   },
   {
@@ -119,6 +174,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "other"
+   ],
    "status": "available"
   },
   {
@@ -128,6 +187,13 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "cat",
+    "bug",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -137,6 +203,12 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "butt",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -146,6 +218,12 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "anime",
+    "manga",
+    "symbol"
+   ],
    "status": "available"
   },
   {
@@ -155,6 +233,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "food"
+   ],
    "status": "available"
   },
   {
@@ -164,6 +246,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "skull"
+   ],
    "status": "available"
   },
   {
@@ -173,6 +259,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "animal",
+    "reptile"
+   ],
    "status": "available"
   },
   {
@@ -182,6 +273,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "animal",
+    "horse"
+   ],
    "status": "available"
   },
   {
@@ -191,6 +287,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "skull"
+   ],
    "status": "available"
   },
   {
@@ -200,6 +300,10 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "skull"
+   ],
    "status": "available"
   },
   {
@@ -209,6 +313,11 @@
    "price": 100,
    "kind": "repeatable",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "other",
+    "weapon"
+   ],
    "status": "available"
   },
   {
@@ -218,6 +327,11 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "food"
+   ],
    "status": "available"
   },
   {
@@ -227,6 +341,11 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "bug"
+   ],
    "status": "available"
   },
   {
@@ -236,6 +355,12 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "animal",
+    "monkey"
+   ],
    "status": "available"
   },
   {
@@ -245,6 +370,11 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "weird",
+    "food"
+   ],
    "status": "available"
   },
   {
@@ -254,6 +384,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -263,6 +400,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -272,6 +416,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -281,6 +432,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -290,6 +448,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -299,6 +464,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   },
   {
@@ -308,6 +480,13 @@
    "price": 125,
    "kind": "one-off",
    "sheet": "Unsorted",
+   "group": "Unsorted",
+   "tags": [
+    "cat",
+    "cats",
+    "weird",
+    "animal"
+   ],
    "status": "available"
   }
  ]
