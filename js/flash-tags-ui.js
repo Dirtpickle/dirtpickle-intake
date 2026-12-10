@@ -15,11 +15,16 @@ screens.flashTags = {
     const done = () => { FlashGallery.publish(); go("flashTags", {}, { replace: true }); };
     const picked = () => [...root.querySelectorAll(".tsel:checked")].map(c => c.closest("[data-tag-name]").dataset.tagName);
     $("#tagAll", root).onclick = () => root.querySelectorAll(".tsel").forEach(c => { c.checked = true; });
-    $("#tagUnder", root).onclick = async () => {
+    const apply = async (tags, parent) => { try { for (const t of tags) if (t !== parent) await FlashTagTree.setParent(t, parent); done(); } catch (e) { fail(e); } };
+    $("#tagUnder", root).onclick = () => {
       const tags = picked(); if (!tags.length) return fail(new Error("Tick the tags first."));
-      const to = prompt(`Put ${tags.length} tag(s) under which general tag? (empty = make them general)`, ""); if (to === null) return;
-      const parent = FlashTags.parse(to)[0] || "";
-      try { for (const t of tags) if (t !== parent) await FlashTagTree.setParent(t, parent); done(); } catch (e) { fail(e); }
+      const tops = FlashTagTree.tops().filter(t => !tags.includes(t));
+      $("#tagMsg", root).innerHTML = `<div class="banner"><strong>Put ${tags.length} tag(s) under:</strong><div class="chips">${tops.map(t => `<button class="small" data-under="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
+        <div class="field-row"><input id="underNew" placeholder="or a new general tag, like animal"><button class="primary" id="underGo">Add</button></div>
+        <button class="small" id="underNone">Make them general tags</button></div>`;
+      $("#tagMsg", root).onclick = e => { const u = e.target.closest("[data-under]"); if (u) apply(tags, u.dataset.under); };
+      $("#underGo", root).onclick = () => { const p = FlashTags.parse($("#underNew", root).value)[0]; if (p) apply(tags, p); };
+      $("#underNone", root).onclick = () => apply(tags, "");
     };
     $("#tagDel", root).onclick = async () => {
       const tags = picked(); if (!tags.length) return fail(new Error("Tick the tags first."));

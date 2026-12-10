@@ -141,8 +141,9 @@ test("tags screen: tick several tags and put them under one general tag", async 
     go("flashTags");
   });
   for (const t of ["bird", "snail", "cat"]) await page.locator(`[data-tag-name="${t}"] .tsel`).check();
-  page.once("dialog", d => d.accept("animal"));
   await page.locator("#tagUnder").click();
+  await page.locator("#underNew").fill("animal");
+  await page.locator("#underGo").click();
   await expect(page.locator('[data-tag-name="animal"]')).toBeVisible();
   expect(await page.evaluate(() => FlashTagTree.childrenOf("animal"))).toEqual(["bird", "cat", "snail"]);
 });
