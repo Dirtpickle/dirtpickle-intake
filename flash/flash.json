@@ -1,7 +1,8 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T20:03:23.251Z",
+ "updatedAt": "2026-12-10T21:18:44.092Z",
  "event": "Black Friday Flash",
+ "info": "",
  "items": [
   {
    "code": "1",
@@ -12,8 +13,7 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "animal",
-    "bird"
+    "animal"
    ],
    "status": "available"
   },
@@ -82,8 +82,7 @@
    "group": "Unsorted",
    "tags": [
     "weird",
-    "animal",
-    "fish"
+    "animal"
    ],
    "status": "available"
   },
@@ -97,7 +96,7 @@
    "group": "Unsorted",
    "tags": [
     "weird",
-    "plant"
+    "animal"
    ],
    "status": "available"
   },
@@ -189,9 +188,8 @@
    "group": "Unsorted",
    "tags": [
     "weird",
-    "cat",
-    "bug",
-    "animal"
+    "animal",
+    "bug"
    ],
    "status": "available"
   },
@@ -204,9 +202,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "butt",
-    "animal"
+    "animal",
+    "butt"
    ],
    "status": "available"
   },
@@ -259,8 +256,7 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "animal",
-    "reptile"
+    "animal"
    ],
    "status": "available"
   },
@@ -273,8 +269,7 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "animal",
-    "horse"
+    "animal"
    ],
    "status": "available"
   },
@@ -356,8 +351,7 @@
    "group": "Unsorted",
    "tags": [
     "weird",
-    "animal",
-    "monkey"
+    "animal"
    ],
    "status": "available"
   },
@@ -384,10 +378,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -400,10 +392,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -416,10 +406,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -432,10 +420,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -448,10 +434,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -464,10 +448,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   },
@@ -480,10 +462,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "cat",
-    "cats",
-    "weird",
-    "animal"
+    "animal",
+    "weird"
    ],
    "status": "available"
   }
