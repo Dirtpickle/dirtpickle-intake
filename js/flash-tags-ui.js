@@ -4,15 +4,28 @@
 screens.flashTags = {
   html() {
     const count = t => Flash.list().filter(f => (f.tags || []).includes(t)).length;
-    const row = (t, sub) => `<div class="row" data-tag-name="${esc(t)}" style="${sub ? "margin-left:24px" : ""}"><div class="grow"><strong>#${esc(t)}</strong> <span class="mute">${count(t)} designs</span></div>
+    const row = (t, sub) => `<div class="row" data-tag-name="${esc(t)}" style="${sub ? "margin-left:24px" : ""}"><input type="checkbox" class="tsel" aria-label="Select #${esc(t)}"><div class="grow"><strong>#${esc(t)}</strong> <span class="mute">${count(t)} designs</span></div>
       <button class="small" data-tact="rename">Rename</button><button class="small" data-tact="parent">${sub ? "Move" : "Put under…"}</button><button class="small danger" data-tact="delete">Delete</button></div>`;
     const rows = FlashTagTree.tops().map(t => row(t, false) + FlashTagTree.childrenOf(t).map(c => row(c, true)).join("")).join("");
-    return `${bar("Tags", { back: "flash" })}<div class="card"><p class="mute">Put small tags under a general one, like bird under animal. The website shows only the general tags. Rename onto an existing tag to merge them.</p><div id="tagMsg"></div></div>
+    return `${bar("Tags", { back: "flash" })}<div class="card"><p class="mute">Put small tags under a general one, like bird under animal. The website shows only the general tags. Rename onto an existing tag to merge them.</p><div id="tagMsg"></div><div class="actions"><button class="small" id="tagAll">Select all</button><button class="small primary" id="tagUnder">Put selected under…</button><button class="small danger" id="tagDel">Delete selected</button></div></div>
       <div class="card">${rows || '<span class="mute">No tags yet.</span>'}</div>`;
   },
   bind(root) {
     const fail = e => { $("#tagMsg", root).innerHTML = `<div class="banner bad">${esc(e.message)}</div>`; };
     const done = () => { FlashGallery.publish(); go("flashTags", {}, { replace: true }); };
+    const picked = () => [...root.querySelectorAll(".tsel:checked")].map(c => c.closest("[data-tag-name]").dataset.tagName);
+    $("#tagAll", root).onclick = () => root.querySelectorAll(".tsel").forEach(c => { c.checked = true; });
+    $("#tagUnder", root).onclick = async () => {
+      const tags = picked(); if (!tags.length) return fail(new Error("Tick the tags first."));
+      const to = prompt(`Put ${tags.length} tag(s) under which general tag? (empty = make them general)`, ""); if (to === null) return;
+      const parent = FlashTags.parse(to)[0] || "";
+      try { for (const t of tags) if (t !== parent) await FlashTagTree.setParent(t, parent); done(); } catch (e) { fail(e); }
+    };
+    $("#tagDel", root).onclick = async () => {
+      const tags = picked(); if (!tags.length) return fail(new Error("Tick the tags first."));
+      if (!confirm(`Remove ${tags.length} tag(s) from every design?`)) return;
+      for (const t of tags) await FlashBulk.retag(t, ""); done();
+    };
     root.querySelectorAll("[data-tact]").forEach(b => b.onclick = async () => {
       const tag = b.closest("[data-tag-name]").dataset.tagName, act = b.dataset.tact;
       try {

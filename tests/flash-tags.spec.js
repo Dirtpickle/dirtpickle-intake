@@ -133,3 +133,16 @@ test("tags screen: rename, delete, and put a tag under a general tag", async ({ 
   const feed = await page.evaluate(async () => (await FlashFeed.build(Flash.list())).items.map(i => i.tags.join()));
   expect(feed.sort()).toEqual(["animal", "animal"]);
 });
+
+test("tags screen: tick several tags and put them under one general tag", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => {
+    await DB.put({ type: "flash", id: "b1", code: "B1", name: "A", kind: "repeatable", status: "available", order: 1, tags: ["bird", "snail", "cat"] });
+    go("flashTags");
+  });
+  for (const t of ["bird", "snail", "cat"]) await page.locator(`[data-tag-name="${t}"] .tsel`).check();
+  page.once("dialog", d => d.accept("animal"));
+  await page.locator("#tagUnder").click();
+  await expect(page.locator('[data-tag-name="animal"]')).toBeVisible();
+  expect(await page.evaluate(() => FlashTagTree.childrenOf("animal"))).toEqual(["bird", "cat", "snail"]);
+});
