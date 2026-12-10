@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-10T20:00:57.750Z",
+ "updatedAt": "2026-12-10T20:03:23.251Z",
  "event": "Black Friday Flash",
  "items": [
   {
@@ -54,8 +54,7 @@
    "group": "Unsorted",
    "tags": [
     "weird",
-    "anime",
-    "manga"
+    "anime-manga"
    ],
    "status": "available"
   },
@@ -220,9 +219,8 @@
    "sheet": "Unsorted",
    "group": "Unsorted",
    "tags": [
-    "anime",
-    "manga",
-    "symbol"
+    "symbol",
+    "anime-manga"
    ],
    "status": "available"
   },
