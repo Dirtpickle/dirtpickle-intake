@@ -57,6 +57,7 @@ const FlashBulk = (() => {
   async function retag(from, to) {
     const hit = Flash.list().filter(f => (f.tags || []).includes(from));
     for (const item of hit) await save(item, { tags: FlashTags.rename(item, from, to) });
+    await FlashTagTree.renamed(from, to);
     return hit.length;
   }
 

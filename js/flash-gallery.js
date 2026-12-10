@@ -5,8 +5,7 @@ const FlashGallery = (() => {
   let kindFilter = "", tagFilter = "";
   const money = n => (n || n === 0) && n !== "" ? "$" + Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }) : "";
   const publish = () => { if (typeof FlashPublish !== "undefined") FlashPublish.changed(); };
-  const tagsInUse = () => [...new Set(Flash.list().flatMap(f => f.tags || []))].sort();
-  const visible = () => Flash.list().filter(f => (!kindFilter || f.kind === kindFilter) && (!tagFilter || (f.tags || []).includes(tagFilter)) && FlashSelectUI.matches(f));
+  const visible = () => Flash.list().filter(f => (!kindFilter || f.kind === kindFilter) && FlashTagTree.matches(f, tagFilter) && FlashSelectUI.matches(f));
   const btn = (act, label, cls = "") => `<button class="small ${cls}" data-flash-action="${act}">${label}</button>`;
 
   function quickActions(f) {
@@ -32,11 +31,12 @@ const FlashGallery = (() => {
     return `<h3 class="fgroup">${esc(name)} (${list.length}) ${list.length ? '<button class="small" data-select-group>Select group</button>' : ""}</h3>${body}`;
   }
   function html() {
-    const all = Flash.list(), tags = tagsInUse(), shown = FlashOrder.sorted(visible()), filtered = !!(kindFilter || tagFilter || FlashSelectUI.search());
+    const all = Flash.list(), tags = FlashTagTree.tops(), shown = FlashOrder.sorted(visible()), filtered = !!(kindFilter || tagFilter || FlashSelectUI.search());
     const kinds = chip("kind", "", `All (${all.length})`, !kindFilter) + Flash.KINDS.map(k => chip("kind", k, Flash.kindLabel(k), kindFilter === k)).join("");
-    const manage = tagFilter ? `<button class="small" data-tag-act="rename">Rename #${esc(tagFilter)}</button><button class="small danger" data-tag-act="delete">Delete #${esc(tagFilter)}</button>` : "";
-    const tagRow = `<div class="chips"><strong>Filter by tag:</strong> ${chip("tag", "", "All", !tagFilter)}${tags.map(t => chip("tag", t, "#" + t, tagFilter === t)).join("") || '<span class="mute">No tags yet. Select designs, then tap Add tags.</span>'}${manage}</div>`;
-    return `${bar("Flash", { back: "home" })}<div class="actions flash-top"><button class="primary" data-go="flashImport">Add pictures</button><button data-go="flashGroups">Groups</button><button data-go="flashSettings">Settings</button><button class="ghost" data-go="queue">Queue</button></div>
+    const top = FlashTagTree.topOf(tagFilter), subs = tagFilter ? FlashTagTree.childrenOf(top) : [];
+    const subRow = subs.length ? `<div class="chips"><strong>#${esc(top)}:</strong> ${chip("tag", top, "All " + top, tagFilter === top)}${subs.map(t => chip("tag", t, "#" + t, tagFilter === t)).join("")}</div>` : "";
+    const tagRow = `<div class="chips"><strong>Filter by tag:</strong> ${chip("tag", "", "All", !tagFilter)}${tags.map(t => chip("tag", t, "#" + t, top === t && !!tagFilter)).join("") || '<span class="mute">No tags yet. Select designs, then tap Add tags.</span>'}</div>${subRow}`;
+    return `${bar("Flash", { back: "home" })}<div class="actions flash-top"><button class="primary" data-go="flashImport">Add pictures</button><button data-go="flashGroups">Groups</button><button data-go="flashTags">Tags</button><button data-go="flashSettings">Settings</button><button class="ghost" data-go="queue">Queue</button></div>
       <div class="card"><span id="flashPublishStatus">${typeof FlashPublish === "undefined" ? "Website: not published yet" : FlashPublish.status()}</span> <button class="primary" id="flashPublish">Publish to website</button></div>
       <div class="chips">${kinds}</div>${tagRow}
       ${FlashGroups.list().map(g => section(g, shown.filter(f => FlashGroups.nameOf(f) === g), filtered)).join("")}
@@ -56,25 +56,11 @@ const FlashGallery = (() => {
     const status = root.querySelector("#flashPublishStatus");
     try { await FlashPublish.run(); status.textContent = FlashPublish.status(); } catch (err) { status.textContent = err.message; }
   }
-  async function manageTag(act) {
-    const from = tagFilter;
-    if (act === "delete") {
-      if (!confirm(`Remove #${from} from every design that has it?`)) return;
-      await FlashBulk.retag(from, ""); tagFilter = "";
-    } else {
-      const to = FlashTags.parse(prompt(`Rename #${from} to:`, from) || "")[0];
-      if (!to || to === from) return;
-      await FlashBulk.retag(from, to); tagFilter = to;
-    }
-    publish(); go("flash", {}, { replace: true });
-  }
   function bind(root) {
     FlashSelectUI.bind(root);
     root.onclick = async e => {
       if (await FlashSelectUI.handleClick(e)) { e.preventDefault(); e.stopPropagation(); return; }
       if (e.target.closest("[data-go]")) FlashSelectUI.leave();
-      const tagAct = e.target.closest("[data-tag-act]");
-      if (tagAct) { await manageTag(tagAct.dataset.tagAct); return; }
       const kind = e.target.closest("[data-kind]"), tag = e.target.closest("[data-tag]"), act = e.target.closest("[data-flash-action]");
       if (kind) { kindFilter = kind.dataset.kind; go("flash", {}, { replace: true }); }
       else if (tag) { tagFilter = tag.dataset.tag; go("flash", {}, { replace: true }); }

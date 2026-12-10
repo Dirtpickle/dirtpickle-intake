@@ -106,20 +106,30 @@ test("the tag filter is always visible, even before any tags exist", async ({ pa
   await expect(page.getByText("No tags yet")).toBeVisible();
 });
 
-test("a tag can be renamed or deleted on every design that has it", async ({ page }) => {
+test("tags screen: rename, delete, and put a tag under a general tag", async ({ page }) => {
   await setup(page);
   await page.evaluate(async () => {
-    await DB.put({ type: "flash", id: "t1", code: "T1", name: "A", kind: "repeatable", status: "available", order: 1, tags: ["flower", "old"] });
-    await DB.put({ type: "flash", id: "t2", code: "T2", name: "B", kind: "repeatable", status: "available", order: 2, tags: ["old"] });
-    go("flash");
+    await DB.put({ type: "flash", id: "t1", code: "T1", name: "A", kind: "repeatable", status: "available", order: 1, tags: ["bird", "old"] });
+    await DB.put({ type: "flash", id: "t2", code: "T2", name: "B", kind: "repeatable", status: "available", order: 2, tags: ["snail", "old"] });
+    go("flashTags");
   });
-  await page.locator('[data-tag="old"]').click();
-  page.once("dialog", d => d.accept("new"));
-  await page.locator('[data-tag-act="rename"]').click();
-  await expect(page.locator('[data-tag="new"]')).toBeVisible();
-  expect(await page.evaluate(() => Flash.list().map(f => f.tags.join()).sort())).toEqual(["flower,new", "new"]);
+  page.once("dialog", d => d.accept("animal"));
+  await page.locator('[data-tag-name="bird"] [data-tact="parent"]').click();
+  page.once("dialog", d => d.accept("animal"));
+  await page.locator('[data-tag-name="snail"] [data-tact="parent"]').click();
+  page.once("dialog", d => d.accept("worn"));
+  await page.locator('[data-tag-name="old"] [data-tact="rename"]').click();
+  await expect(page.locator('[data-tag-name="worn"]')).toBeVisible();
   page.once("dialog", d => d.accept());
-  await page.locator('[data-tag-act="delete"]').click();
-  await expect(page.locator('[data-tag="new"]')).toHaveCount(0);
-  expect(await page.evaluate(() => Flash.list().map(f => f.tags.join()).sort())).toEqual(["", "flower"]);
+  await page.locator('[data-tag-name="worn"] [data-tact="delete"]').click();
+  await expect(page.locator('[data-tag-name="worn"]')).toHaveCount(0);
+  expect(await page.evaluate(() => Flash.list().map(f => f.tags.join()).sort())).toEqual(["bird", "snail"]);
+  await page.evaluate(() => go("flash"));
+  await expect(page.locator('[data-tag="bird"]')).toHaveCount(0);
+  await page.locator('[data-tag="animal"]').click();
+  await expect(page.locator('[data-tag="bird"]')).toBeVisible();
+  await page.locator('[data-tag="bird"]').click();
+  await expect(page.locator(".fitem")).toHaveCount(1);
+  const feed = await page.evaluate(async () => (await FlashFeed.build(Flash.list())).items.map(i => i.tags.join()));
+  expect(feed.sort()).toEqual(["animal", "animal"]);
 });
