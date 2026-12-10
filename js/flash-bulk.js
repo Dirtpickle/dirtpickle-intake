@@ -53,5 +53,12 @@ const FlashBulk = (() => {
     return { changed: chosen.length, skipped: 0 };
   }
 
-  return { apply, sessionUses };
+  /* Rename a tag on every design that has it; empty `to` removes it. Returns how many designs changed. */
+  async function retag(from, to) {
+    const hit = Flash.list().filter(f => (f.tags || []).includes(from));
+    for (const item of hit) await save(item, { tags: FlashTags.rename(item, from, to) });
+    return hit.length;
+  }
+
+  return { apply, sessionUses, retag };
 })();

@@ -6,5 +6,7 @@ const FlashTags = (() => {
   const text = f => (f.tags || []).join(", ");
   const add = (f, more) => parse([...(f.tags || []), ...more].join(","));
   const remove = (f, gone) => (f.tags || []).filter(t => !gone.includes(t));
-  return { parse, text, add, remove };
+  /* Rename a tag (or drop it when `to` is empty); renaming onto an existing tag merges them. */
+  const rename = (f, from, to) => parse((f.tags || []).map(t => t === from ? to : t).join(","));
+  return { parse, text, add, remove, rename };
 })();

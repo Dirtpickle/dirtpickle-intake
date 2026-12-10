@@ -105,3 +105,21 @@ test("the tag filter is always visible, even before any tags exist", async ({ pa
   await expect(page.getByText("Filter by tag:")).toBeVisible();
   await expect(page.getByText("No tags yet")).toBeVisible();
 });
+
+test("a tag can be renamed or deleted on every design that has it", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(async () => {
+    await DB.put({ type: "flash", id: "t1", code: "T1", name: "A", kind: "repeatable", status: "available", order: 1, tags: ["flower", "old"] });
+    await DB.put({ type: "flash", id: "t2", code: "T2", name: "B", kind: "repeatable", status: "available", order: 2, tags: ["old"] });
+    go("flash");
+  });
+  await page.locator('[data-tag="old"]').click();
+  page.once("dialog", d => d.accept("new"));
+  await page.locator('[data-tag-act="rename"]').click();
+  await expect(page.locator('[data-tag="new"]')).toBeVisible();
+  expect(await page.evaluate(() => Flash.list().map(f => f.tags.join()).sort())).toEqual(["flower,new", "new"]);
+  page.once("dialog", d => d.accept());
+  await page.locator('[data-tag-act="delete"]').click();
+  await expect(page.locator('[data-tag="new"]')).toHaveCount(0);
+  expect(await page.evaluate(() => Flash.list().map(f => f.tags.join()).sort())).toEqual(["", "flower"]);
+});
